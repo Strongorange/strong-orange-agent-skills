@@ -1,0 +1,12 @@
+{
+  "name": "llm-eval-design-example",
+  "private": true,
+  "type": "module",
+  "description": "llm-eval-design 스킬의 예제 에이전트(도서관 안내 봇)와 eval 케이스",
+  "scripts": {
+    "eval": "node ../../scripts/eval-runner.mjs --cases=cases.mjs --adapter=adapter.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0"
+  }
+}

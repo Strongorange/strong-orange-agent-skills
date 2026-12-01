@@ -44,6 +44,7 @@ npx skills remove -g -s agent-handoff
 - dev-pc-memory-audit: 개발 PC 의 RAM 을 실측하고, 에이전트 세션마다 늘어나는 MCP · LSP 부터 줄임
 - functional-spec-author
 - hitl-eval-dashboard
+- llm-eval-design: LLM 기능 · 에이전트의 eval 을 만들 때 빠지기 쉬운 일곱 가지와 확인 스크립트
 - project-research-setup: marketing-skills와 k-skill을 참고해 프로젝트 조사 스킬을 구성
 - refactor-review-checklist
 - research-team
