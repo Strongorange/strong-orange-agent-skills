@@ -71,6 +71,7 @@ for (const item of items) await send(item)
 
 - 코드 중복, 쓰이지 않는 방어 코드 · 한 번만 쓰는 래퍼 같은 AI slop, 장황한 코드, 다중 삼항, 다중 if 를 정리할 것.
 - 가능한 범위에서 가장 짧게. 협업자가 한 번 읽고 이해하는 수준.
+- 이번에 새로 지은 함수 · 필드 · 타입 이름은 `korean-writing.md` 의 "이름 짓기" 절대로 대조 표를 만들 것. 어긋난 이름은 바꾸고, 표는 보고에 넣을 것.
 
 ```ts
 const label = status === 'done' ? '완료' : status === 'failed' ? '실패' : '진행 중'
