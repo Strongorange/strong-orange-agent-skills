@@ -46,6 +46,7 @@ npx skills remove -g -s agent-handoff
 - hitl-eval-dashboard
 - llm-eval-design: LLM 기능 · 에이전트의 eval 을 만들 때 빠지기 쉬운 일곱 가지와 확인 스크립트
 - project-research-setup: marketing-skills와 k-skill을 참고해 프로젝트 조사 스킬을 구성
+- reflect: 긴 작업 뒤 대화에서 지적 · 정정을 뽑아 메모리 · 규칙 · 스킬 수정안을 내고, 승인받은 것만 고침(pstack reflect 를 옮겨 씀)
 - refactor-review-checklist
 - research-team
 - resume-asset-coach
