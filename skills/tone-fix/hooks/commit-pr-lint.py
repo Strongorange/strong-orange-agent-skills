@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """PreToolUse(Bash) hook: git commit · gh pr create/edit/comment 의 메시지를 보내기 전에 검사.
 
-검사 대상: 명령 문자열(-m · heredoc 포함) + -F/--file/--body-file 로 넘긴 파일 내용.
+검사 대상: 커밋 · PR 명령 조각(-m · heredoc 포함) + -F/--file/--body-file 로 넘긴 파일 내용.
+`&&` · `;` · `|` 로 이어 붙인 다른 명령(메시지를 다시 확인하는 grep 등)은 검사하지 않음.
 검사 항목: ../dict.txt 금지어 · 세션 트레일러 · 줄 끝 "~한다" 류 종결.
 걸리면 exit 2 로 막고 stderr 로 고칠 곳을 알려 줌. 규칙 정본은 ../rules.md.
 사용자가 허락한 경우에만 명령 끝에 `# ai-tell-ok` 를 붙여 통과.
@@ -16,6 +17,8 @@ TRAILER = re.compile(r"Claude-Session|claude\.ai/code|Co-Authored-By:\s*Claude",
 TRAILING = re.compile(r"[\s\"'.)\]]+$")
 PAST_OR_PLAIN = ("었다", "았다", "였다", "했다", "됐다", "있다", "없다", "이다")
 CODE_SPAN = re.compile(r"`[^`\n]*`")
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n(.*?)\n[ \t]*\2[ \t]*(?=\n|$)", re.S)
+HEREDOC_MARK = re.compile(r"<<HEREDOC(\d+)__")
 
 
 def load_dict():
@@ -53,13 +56,54 @@ def message_files(command, cwd):
     return texts
 
 
+def split_segments(command):
+    """따옴표 밖의 ; | & 줄바꿈에서 명령을 나눔. 백슬래시 뒤 글자는 그대로 둠"""
+    out, buf, quote, i = [], [], None, 0
+    while i < len(command):
+        ch = command[i]
+        if ch == "\\" and quote != "'" and i + 1 < len(command):
+            buf.append(command[i : i + 2])
+            i += 2
+            continue
+        if quote:
+            if ch == quote:
+                quote = None
+        elif ch in "'\"":
+            quote = ch
+        elif ch in ";|&\n":
+            out.append("".join(buf))
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    out.append("".join(buf))
+    return out
+
+
+def message_parts(command):
+    """커밋 · PR 명령 조각과 그 조각이 연 heredoc 본문. 본문 속 따옴표 · 세미콜론에 조각이 잘리지 않게 본문을 먼저 떼어 둠"""
+    bodies = []
+
+    def stash(m):
+        bodies.append(m.group(4))
+        return f"<<HEREDOC{len(bodies) - 1}__{m.group(3)}"
+
+    flat = HEREDOC.sub(stash, command)
+    return [
+        (segment, [bodies[int(n)] for n in HEREDOC_MARK.findall(segment)])
+        for segment in split_segments(flat)
+        if TARGET.search(segment)
+    ]
+
+
 def ends_with_plain_form(line):
-    """바꾼다 · 한다 · 막는다(받침 ㄴ + 다)와 했다 · 있다 · 이다 류로 끝나는 줄."""
+    """바꾼다 · 한다 · 막는다(받침 ㄴ + 다), 갔다 · 하겠다(받침 ㅆ + 다), 이다 로 끝나는 줄."""
     body = TRAILING.sub("", line)
     if len(body) < 2 or body[-1] != "다":
         return False
     before = ord(body[-2]) - 0xAC00
-    return (0 <= before < 11172 and before % 28 == 4) or body.endswith(PAST_OR_PLAIN)
+    return (0 <= before < 11172 and before % 28 in (4, 20)) or body.endswith(PAST_OR_PLAIN)
 
 
 def problems(text, rules):
@@ -80,8 +124,10 @@ def problems(text, rules):
 def check(command, cwd):
     if not TARGET.search(command) or "# ai-tell-ok" in command:
         return []
-    rules = load_dict()
-    return problems("\n".join([command, *message_files(command, cwd)]), rules)
+    texts = []
+    for segment, bodies in message_parts(command):
+        texts += [segment, *bodies, *message_files(segment, cwd)]
+    return problems("\n".join(texts), load_dict())
 
 
 def self_test():
@@ -92,6 +138,14 @@ def self_test():
     ok &= check('git commit -m "[feat] `gateway` 이름 정리"', "/") == []
     ok &= check('ls -la  # 배선', "/") == []
     ok &= check('git commit -m "[fix] 조회를 바꾼다" # ai-tell-ok', "/") == []
+    recheck = 'git log -1 --format=%B | grep -nE "Claude-Session|Co-Authored-By: Claude"'
+    ok &= check(f'git commit -m "[fix] 목록 조회를 이동" && {recheck}', "/") == []
+    ok &= bool(check('git log | grep 이동; git commit -m "[fix] 조회 경로를 바꾼다"', "/"))
+    ok &= bool(check("git commit -m \"$(cat <<'EOF'\n[fix] 조회 경로를 바꾼다\nEOF\n)\"", "/"))
+    ok &= bool(check("gh pr create --body \"$(cat <<'EOF'\n요약\n\nClaude-Session: y\nEOF\n)\"", "/"))
+    quoted_body = "[fix] 조회 경로를 \"새 주소; 옛 주소\" 로 이동"
+    ok &= check(f"git commit -m \"$(cat <<'EOF'\n{quoted_body}\nEOF\n)\" && echo 바꾼다", "/") == []
+    ok &= bool(check('git commit -m "[fix] 옛 경로로 돌아갔다"', "/"))
     print("self-test", "ok" if ok else "FAIL")
     return 0 if ok else 1
 
