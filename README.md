@@ -43,7 +43,7 @@ npx skills remove -g -s agent-handoff
 - agent-skill-sync-manager
 - dev-pc-memory-audit: 개발 PC 의 RAM 을 실측하고, 에이전트 세션마다 늘어나는 MCP · LSP 부터 줄임
 - functional-spec-author
-- goal-draft: 새 스레드에 넘길 Goal 문서와 완료 조건이 담긴 실행 문장을 작성
+- goal-draft: 새 스레드에 넘길 Goal 실행 문장을 쓰고 필요한 경우에만 문서를 작성
 - goal-refresh: 공식 문서와 모델 지침을 다시 확인해 Goal 작성 기준을 갱신
 - hitl-eval-dashboard
 - llm-eval-design: LLM 기능 · 에이전트의 eval 을 만들 때 빠지기 쉬운 일곱 가지와 확인 스크립트
