@@ -1,5 +1,3 @@
-// OpenCode 플러그인. 도구 입력을 Claude Code hook 형식으로 바꿔 ../hooks/*.py 에 넘김.
-// install.py 가 ~/.config/opencode/plugins/tone-fix.js 로 링크해 둠.
 import { spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
@@ -15,28 +13,38 @@ function lint(script, input) {
 }
 
 function toClaude(tool, args, directory) {
-  const cwd = args.workdir ?? directory
-  if (tool === "bash") return ["commit-pr-lint.py", { tool_name: "Bash", tool_input: { command: args.command }, cwd }]
-  if (tool === "edit") return ["comment-lint.py", { tool_name: "Edit", tool_input: { file_path: args.filePath, new_string: args.newString } }]
-  if (tool === "write") return ["comment-lint.py", { tool_name: "Write", tool_input: { file_path: args.filePath, content: args.content } }]
-  if (tool === "apply_patch") return ["comment-lint.py", { tool_name: "apply_patch", tool_input: { command: args.patchText }, cwd }]
+  const cwd = path.resolve(directory, args.workdir ?? ".")
+  const file = path.resolve(cwd, args.path ?? args.filePath ?? ".")
+  if (tool === "bash" || tool === "shell") return ["commit-pr-lint.py", { tool_name: "Bash", tool_input: { command: args.command }, cwd }]
+  if (tool === "edit") return ["comment-lint.py", { tool_name: "Edit", tool_input: { file_path: file, new_string: args.newString } }]
+  if (tool === "write") return ["comment-lint.py", { tool_name: "Write", tool_input: { file_path: file, content: args.content } }]
+  if (tool === "apply_patch" || tool === "patch") return ["comment-lint.py", { tool_name: "apply_patch", tool_input: { command: args.patchText }, cwd }]
   return null
+}
+
+function checkTool(tool, args, directory) {
+  const call = toClaude(tool, args, directory)
+  if (!call) return
+  const result = lint(...call)
+  if (result.error || result.status !== 0) throw new Error(result.stderr?.trim() || result.error?.message || "tone-fix 검사 실행 실패")
+}
+
+function rewriteReason(text) {
+  const result = lint("response-lint.py", { hook_event_name: "Stop", last_assistant_message: text })
+  if (result.error || result.status !== 0) throw new Error(result.stderr?.trim() || result.error?.message || "tone-fix 응답 검사 실행 실패")
+  return result.stdout.trim() ? JSON.parse(result.stdout).reason : undefined
 }
 
 export const ToneFix = async ({ client, directory }) => {
   const handled = new Set()
   return {
     "tool.execute.before": async (input, output) => {
-      const call = toClaude(input.tool, output.args ?? {}, directory)
-      if (!call) return
-      const r = lint(...call)
-      if (r.status === 2) throw new Error(r.stderr.trim())
+      checkTool(input.tool, output.args ?? {}, directory)
     },
-    // 응답이 끝나면 검사하고, 걸리면 "다시 써라" 메시지를 보냄. opencode run 은 이 메시지를 처리하기 전에 끝남.
     event: async ({ event }) => {
       if (event.type !== "session.idle") return
       const id = event.properties.sessionID
-      // 하위 에이전트 세션은 다시 써도 이미 결과를 받은 상위 세션에 전달되지 않음
+      // 하위 세션의 재작성은 상위 세션이 이미 받은 결과에 반영되지 않음.
       const session = await client.session.get({ path: { id } })
       if (session.data?.parentID) return
       const msgs = (await client.session.messages({ path: { id } })).data ?? []
@@ -48,13 +56,55 @@ export const ToneFix = async ({ client, directory }) => {
       if (!last || handled.has(last.info.id)) return
       handled.add(last.info.id)
       const text = replies.flatMap((m) => m.parts.filter((p) => p.type === "text").map((p) => p.text)).join("\n")
-      const r = lint("response-lint.py", { hook_event_name: "Stop", last_assistant_message: text })
-      if (!r.stdout.trim()) return
-      const { reason } = JSON.parse(r.stdout)
+      const reason = rewriteReason(text)
+      if (!reason) return
       await client.session.promptAsync({
         path: { id },
         body: { parts: [{ type: "text", text: `${MARK} ${reason}`, synthetic: true }] },
       })
     },
   }
+}
+
+async function latestTurn(ctx, sessionID) {
+  const messages = await ctx.session.context({ sessionID })
+  const userAt = messages.findLastIndex((message) => message.type === "user")
+  return userAt < 0 ? [] : messages.slice(userAt)
+}
+
+export default {
+  id: "tone-fix",
+  server: ToneFix,
+  async setup(ctx) {
+    const handled = new Set()
+    const controller = new AbortController()
+    await ctx.tool.hook("execute.before", (event) => checkTool(event.tool, event.input ?? {}, ctx.location.directory))
+
+    const consume = async () => {
+      for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
+        if (event.type !== "session.execution.succeeded" && event.type !== "session.idle") continue
+        try {
+          const sessionID = event.data.sessionID
+          const session = await ctx.session.get({ sessionID })
+          if (session.parentID || session.location.directory !== ctx.location.directory) continue
+          const messages = await latestTurn(ctx, sessionID)
+          const user = messages.find((message) => message.type === "user")
+          if (!user || user.text.startsWith(MARK)) continue
+          const replies = messages.filter((message) => message.type === "assistant")
+          const last = replies.at(-1)
+          if (!last || handled.has(last.id)) continue
+          handled.add(last.id)
+          const text = replies.flatMap((message) => message.content.filter((part) => part.type === "text").map((part) => part.text)).join("\n")
+          const reason = rewriteReason(text)
+          if (reason) await ctx.session.prompt({ sessionID, text: `${MARK} ${reason}` })
+        } catch (error) {
+          if (!controller.signal.aborted) console.error("tone-fix 응답 검사 실패:", error)
+        }
+      }
+    }
+    void consume().catch((error) => {
+      if (!controller.signal.aborted) console.error("tone-fix 이벤트 연결 실패:", error)
+    })
+    return () => controller.abort()
+  },
 }
