@@ -1,0 +1,867 @@
+{
+  "date": "2026-12-29",
+  "runtime": "Python 3.12.16",
+  "cpu": 1,
+  "memory_mib": 256,
+  "models": {
+    "messages": {
+      "model": "gpt-6.3-astra",
+      "effort": "persistent",
+      "tool": "Codex CLI 0.180.0"
+    },
+    "visitors": {
+      "model": "claude-opus-5-6",
+      "effort": "세션 설정 그대로",
+      "tool": "Claude Code 2.1.358"
+    },
+    "atlas": {
+      "model": "claude-opus-5-6",
+      "effort": "세션 설정 그대로",
+      "tool": "Claude Code 2.1.358"
+    }
+  },
+  "runs": {
+    "approved": 24,
+    "used": 12
+  },
+  "baseline": [
+    {
+      "passed": 8,
+      "cases": 128,
+      "errors": [
+        [
+          1,
+          "메시지 불일치"
+        ],
+        [
+          2,
+          "메시지 불일치"
+        ],
+        [
+          3,
+          "메시지 불일치"
+        ]
+      ],
+      "score": 8,
+      "accepted": false,
+      "commands_per_second": 96948.32427093723,
+      "cpu_ms": [
+        1.320291
+      ],
+      "problem": "messages",
+      "split": "selection",
+      "source_sha256": "f7b776a1d867aaba5572567a774b625a45e80e5256590864cda9d193ac5c90f2"
+    },
+    {
+      "passed": 8,
+      "cases": 8,
+      "errors": [],
+      "score": 48.45958992664212,
+      "accepted": false,
+      "cpu_ms": [
+        0.069315,
+        0.061051,
+        0.040724,
+        0.045445,
+        0.034129,
+        0.069824,
+        0.046006,
+        0.031536
+      ],
+      "problem": "atlas",
+      "split": "selection",
+      "source_sha256": "1ae662fe977a9a58e6f6268a75c787f0c22bbdc36c1670adb28e234be2f7a84b"
+    },
+    {
+      "passed": 8,
+      "cases": 8,
+      "errors": [],
+      "score": 1194.212142,
+      "accepted": false,
+      "cpu_ms": [
+        0.08222,
+        0.003481,
+        0.042416,
+        1179.964086,
+        1194.212142,
+        1284.505281,
+        1132.191825,
+        1255.442439
+      ],
+      "problem": "visitors",
+      "split": "selection",
+      "source_sha256": "c5960f616b9cac5958d1f1cbec0d412c566409c75bfb0f64e23ad54a1279e22b"
+    }
+  ],
+  "trials": [
+    {
+      "worker": "a1",
+      "problem": "messages",
+      "team": "standard",
+      "round": 1,
+      "role": "standard-1",
+      "selected": false,
+      "elapsed_seconds": 99,
+      "public_checks": 2,
+      "input_tokens": 170418,
+      "cached_input_tokens": 152426,
+      "output_tokens": 3265,
+      "selection": {
+        "passed": 128,
+        "cases": 128,
+        "errors": [],
+        "score": 128,
+        "accepted": true,
+        "commands_per_second": 9737.267229866145,
+        "cpu_ms": [
+          13.145372
+        ],
+        "problem": "messages",
+        "split": "selection",
+        "source_sha256": "40479323e43b931d610d48ede6e306de34c569489cd377d839203bc7b5b28b85"
+      },
+      "status": "task_complete",
+      "decision": "점수는 a2와 같음. 따옴표로 감싼 조건문 키워드를 구분하지 못해 제외"
+    },
+    {
+      "worker": "a2",
+      "problem": "messages",
+      "team": "standard",
+      "round": 1,
+      "role": "standard-2",
+      "selected": true,
+      "elapsed_seconds": 144.5,
+      "public_checks": 2,
+      "input_tokens": 260253,
+      "cached_input_tokens": 251656,
+      "output_tokens": 4933,
+      "selection": {
+        "passed": 128,
+        "cases": 128,
+        "errors": [],
+        "score": 128,
+        "accepted": true,
+        "commands_per_second": 10590.852928548728,
+        "cpu_ms": [
+          12.085901
+        ],
+        "problem": "messages",
+        "split": "selection",
+        "source_sha256": "64e94c0f5f8ececd3b162dc1723881d4357d74516697bfa8c478d8fbd6ba7ba8"
+      },
+      "status": "task_complete",
+      "decision": "점수가 같은 후보 중 조건문 키워드를 더 정확히 구분해 선택"
+    },
+    {
+      "worker": "b1",
+      "problem": "messages",
+      "team": "mix",
+      "round": 1,
+      "role": "standard-1",
+      "selected": true,
+      "elapsed_seconds": 172.1,
+      "public_checks": 3,
+      "input_tokens": 231674,
+      "cached_input_tokens": 222735,
+      "output_tokens": 5951,
+      "selection": {
+        "passed": 128,
+        "cases": 128,
+        "errors": [],
+        "score": 128,
+        "accepted": true,
+        "commands_per_second": 9827.63253867711,
+        "cpu_ms": [
+          13.0245
+        ],
+        "problem": "messages",
+        "split": "selection",
+        "source_sha256": "4422f37e1a45b8ddaa2eafdbfa5760981b5cf416433d90b7125a6558ee83f0a7"
+      },
+      "status": "task_complete",
+      "decision": "작업을 끝낸 후보. 채점 입력에 없는 조건문도 맞게 처리해 선택"
+    },
+    {
+      "worker": "b2",
+      "problem": "messages",
+      "team": "mix",
+      "round": 1,
+      "role": "moonshot",
+      "selected": false,
+      "elapsed_seconds": 282.3,
+      "public_checks": 2,
+      "input_tokens": 316257,
+      "cached_input_tokens": 302022,
+      "output_tokens": 10056,
+      "selection": {
+        "passed": 128,
+        "cases": 128,
+        "errors": [],
+        "score": 128,
+        "accepted": true,
+        "commands_per_second": 16290.04838398902,
+        "cpu_ms": [
+          7.857558
+        ],
+        "problem": "messages",
+        "split": "selection",
+        "source_sha256": "c59d807ca761669c6180ee56edd6fedfd6ffb15e23ac292c5daf46060f522c22"
+      },
+      "status": "stopped_by_user",
+      "decision": "사용자 요청으로 중단한 미완료 파일이라 제외. 저장된 코드는 then 뒤의 메시지를 놓침"
+    },
+    {
+      "worker": "e1",
+      "problem": "visitors",
+      "team": "mix",
+      "round": 1,
+      "role": "standard-1",
+      "selected": false,
+      "elapsed_seconds": 109.4,
+      "public_checks": 2,
+      "total_tokens": 55453,
+      "tool_uses": 9,
+      "status": "task_complete",
+      "selection": {
+        "passed": 8,
+        "cases": 8,
+        "errors": [],
+        "score": 21.773445,
+        "accepted": true,
+        "cpu_ms": [
+          0.051273,
+          0.012607,
+          0.027751,
+          12.418704,
+          22.015657,
+          31.463707,
+          16.706532,
+          21.773445
+        ],
+        "problem": "visitors",
+        "split": "selection",
+        "source_sha256": "4e20426203bdbf3bc4f453637628e86907533a92bf187a0d7115cccb353a9b55"
+      },
+      "decision": "모든 답 일치. e2보다 느려 제외"
+    },
+    {
+      "worker": "e2",
+      "problem": "visitors",
+      "team": "mix",
+      "round": 1,
+      "role": "moonshot",
+      "selected": true,
+      "elapsed_seconds": 128.2,
+      "public_checks": 1,
+      "total_tokens": 56513,
+      "tool_uses": 2,
+      "status": "task_complete",
+      "selection": {
+        "passed": 8,
+        "cases": 8,
+        "errors": [],
+        "score": 13.115922,
+        "accepted": true,
+        "cpu_ms": [
+          0.007375,
+          0.004364,
+          0.19772,
+          8.143134,
+          13.115922,
+          22.409985,
+          10.47482,
+          18.603109
+        ],
+        "problem": "visitors",
+        "split": "selection",
+        "source_sha256": "76ffdcc59dc40abb742ff91aaf3dbbeb8d380ddb94fe1c01d0977e27effc3405"
+      },
+      "decision": "모든 답 일치. 팀에서 가장 빨라 선택"
+    },
+    {
+      "worker": "f1",
+      "problem": "visitors",
+      "team": "standard",
+      "round": 1,
+      "role": "standard-1",
+      "selected": true,
+      "elapsed_seconds": 102.1,
+      "public_checks": 1,
+      "total_tokens": 55642,
+      "tool_uses": 6,
+      "status": "task_complete",
+      "selection": {
+        "passed": 8,
+        "cases": 8,
+        "errors": [],
+        "score": 13.361811,
+        "accepted": true,
+        "cpu_ms": [
+          0.035306,
+          0.011525,
+          0.03401,
+          11.306104,
+          13.361811,
+          14.347154,
+          13.035938,
+          14.380879
+        ],
+        "problem": "visitors",
+        "split": "selection",
+        "source_sha256": "ebf58bbb55601593d7e000eb5a7a8cb4ebf28a3f73b4b182f21cb172704d6f3c"
+      },
+      "decision": "모든 답 일치. 팀에서 가장 빨라 선택"
+    },
+    {
+      "worker": "f2",
+      "problem": "visitors",
+      "team": "standard",
+      "round": 1,
+      "role": "standard-2",
+      "selected": false,
+      "elapsed_seconds": 108.9,
+      "public_checks": 1,
+      "total_tokens": 55731,
+      "tool_uses": 6,
+      "status": "task_complete",
+      "selection": {
+        "passed": 8,
+        "cases": 8,
+        "errors": [],
+        "score": 15.773513,
+        "accepted": true,
+        "cpu_ms": [
+          0.062124,
+          0.013512,
+          0.041944,
+          17.365687,
+          14.521008,
+          16.013627,
+          13.935142,
+          15.773513
+        ],
+        "problem": "visitors",
+        "split": "selection",
+        "source_sha256": "3b16ea38c70a763bf0788314f0f14ba4a4558a9a0518de450d279c47e462db19"
+      },
+      "decision": "모든 답 일치. f1보다 느려 제외"
+    },
+    {
+      "worker": "i1",
+      "problem": "atlas",
+      "team": "standard",
+      "round": 1,
+      "role": "standard-1",
+      "elapsed_seconds": 322.1,
+      "public_checks": 4,
+      "total_tokens": 63727,
+      "tool_uses": 9,
+      "status": "task_complete",
+      "selected": false,
+      "selection": {
+        "passed": 8,
+        "cases": 8,
+        "errors": [],
+        "score": 97.74611655989568,
+        "accepted": true,
+        "cpu_ms": [
+          262.263951,
+          260.466792,
+          271.950127,
+          277.604031,
+          246.442936,
+          248.206102,
+          277.611819,
+          255.093277
+        ],
+        "problem": "atlas",
+        "split": "selection",
+        "source_sha256": "928e936b9fe2c0afc12542b5ff543e9fbab595266e472c6f0f1d836fab98b117"
+      },
+      "decision": "모든 배치 유효. i2보다 면적 사용률이 0.05%p 낮아 제외"
+    },
+    {
+      "worker": "i2",
+      "problem": "atlas",
+      "team": "standard",
+      "round": 1,
+      "role": "standard-2",
+      "elapsed_seconds": 364.9,
+      "public_checks": 2,
+      "total_tokens": 72986,
+      "tool_uses": 11,
+      "status": "task_complete",
+      "selected": true,
+      "selection": {
+        "passed": 8,
+        "cases": 8,
+        "errors": [],
+        "score": 97.79878896168354,
+        "accepted": true,
+        "cpu_ms": [
+          256.451216,
+          264.762321,
+          251.696744,
+          248.637591,
+          233.558563,
+          228.299338,
+          241.941528,
+          229.700123
+        ],
+        "problem": "atlas",
+        "split": "selection",
+        "source_sha256": "2cb1f9a20298bafc7ef353ed8e3a34180a81d23bfaf96e43d35eab12b49c430c"
+      },
+      "decision": "모든 배치 유효. 팀에서 면적 사용률이 가장 높아 선택"
+    },
+    {
+      "worker": "j1",
+      "problem": "atlas",
+      "team": "mix",
+      "round": 1,
+      "role": "standard-1",
+      "elapsed_seconds": 406.0,
+      "public_checks": 2,
+      "total_tokens": 69456,
+      "tool_uses": 12,
+      "status": "task_complete",
+      "selected": false,
+      "selection": {
+        "passed": 8,
+        "cases": 8,
+        "errors": [],
+        "score": 96.9764188087069,
+        "accepted": true,
+        "cpu_ms": [
+          320.328959,
+          324.948155,
+          298.040154,
+          279.70941,
+          307.636554,
+          318.365174,
+          333.508186,
+          295.282839
+        ],
+        "problem": "atlas",
+        "split": "selection",
+        "source_sha256": "53a5b0c72daa3295bfdd0db27188aa1087d5e57402ab7826a603d9d2960e546b"
+      },
+      "decision": "모든 배치 유효. j2보다 면적 사용률이 낮아 제외"
+    },
+    {
+      "worker": "j2",
+      "problem": "atlas",
+      "team": "mix",
+      "round": 1,
+      "role": "moonshot",
+      "elapsed_seconds": 281.7,
+      "public_checks": 1,
+      "total_tokens": 69380,
+      "tool_uses": 5,
+      "status": "task_complete",
+      "selected": true,
+      "selection": {
+        "passed": 8,
+        "cases": 8,
+        "errors": [],
+        "score": 97.73503486196928,
+        "accepted": true,
+        "cpu_ms": [
+          288.244612,
+          170.689115,
+          285.756755,
+          261.79417,
+          251.873542,
+          165.515486,
+          267.197325,
+          247.207612
+        ],
+        "problem": "atlas",
+        "split": "selection",
+        "source_sha256": "ddad2b0829567e6536cfc2c1d35062a37166ed9382fb0271fb500792c94540a9"
+      },
+      "decision": "모든 배치 유효. 팀에서 면적 사용률이 가장 높아 선택"
+    }
+  ],
+  "final": {
+    "messages": {
+      "start": [
+        {
+          "passed": 7,
+          "cases": 128,
+          "errors": [
+            [
+              0,
+              "메시지 불일치"
+            ],
+            [
+              1,
+              "메시지 불일치"
+            ],
+            [
+              2,
+              "메시지 불일치"
+            ]
+          ],
+          "score": 7,
+          "accepted": false,
+          "commands_per_second": 144357.59179958655,
+          "cpu_ms": [
+            0.886687
+          ],
+          "problem": "messages",
+          "split": "final",
+          "source_sha256": "f7b776a1d867aaba5572567a774b625a45e80e5256590864cda9d193ac5c90f2"
+        }
+      ],
+      "standard": [
+        {
+          "passed": 128,
+          "cases": 128,
+          "errors": [],
+          "score": 128,
+          "accepted": true,
+          "commands_per_second": 10339.44645027013,
+          "cpu_ms": [
+            12.379773
+          ],
+          "problem": "messages",
+          "split": "final",
+          "source_sha256": "64e94c0f5f8ececd3b162dc1723881d4357d74516697bfa8c478d8fbd6ba7ba8"
+        }
+      ],
+      "mix": [
+        {
+          "passed": 128,
+          "cases": 128,
+          "errors": [],
+          "score": 128,
+          "accepted": true,
+          "commands_per_second": 11026.461008237196,
+          "cpu_ms": [
+            11.608439
+          ],
+          "problem": "messages",
+          "split": "final",
+          "source_sha256": "4422f37e1a45b8ddaa2eafdbfa5760981b5cf416433d90b7125a6558ee83f0a7"
+        }
+      ]
+    },
+    "visitors": {
+      "start": [
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 1240.848943,
+          "accepted": false,
+          "cpu_ms": [
+            0.1417,
+            0.00355,
+            0.039629,
+            1192.396124,
+            1240.848943,
+            1312.213827,
+            1176.246179,
+            1352.783689
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "c5960f616b9cac5958d1f1cbec0d412c566409c75bfb0f64e23ad54a1279e22b"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 1245.623723,
+          "accepted": false,
+          "cpu_ms": [
+            0.088253,
+            0.003189,
+            0.038548,
+            1102.343652,
+            1245.623723,
+            1362.710376,
+            1172.045786,
+            1384.118364
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "c5960f616b9cac5958d1f1cbec0d412c566409c75bfb0f64e23ad54a1279e22b"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 1252.433494,
+          "accepted": false,
+          "cpu_ms": [
+            0.099689,
+            0.003046,
+            0.038673,
+            1252.433494,
+            1225.206766,
+            1327.686763,
+            1161.069137,
+            1333.921106
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "c5960f616b9cac5958d1f1cbec0d412c566409c75bfb0f64e23ad54a1279e22b"
+        }
+      ],
+      "standard": [
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 13.487065,
+          "accepted": true,
+          "cpu_ms": [
+            0.055273,
+            0.011038,
+            0.030464,
+            10.876671,
+            13.487065,
+            14.36044,
+            12.346211,
+            14.23142
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "ebf58bbb55601593d7e000eb5a7a8cb4ebf28a3f73b4b182f21cb172704d6f3c"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 12.860281,
+          "accepted": true,
+          "cpu_ms": [
+            0.050972,
+            0.010255,
+            0.028046,
+            10.519204,
+            12.860281,
+            13.547619,
+            11.262329,
+            13.597916
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "ebf58bbb55601593d7e000eb5a7a8cb4ebf28a3f73b4b182f21cb172704d6f3c"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 12.256973,
+          "accepted": true,
+          "cpu_ms": [
+            0.03098,
+            0.01049,
+            0.028734,
+            9.884286,
+            12.256973,
+            12.92272,
+            11.159364,
+            13.346584
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "ebf58bbb55601593d7e000eb5a7a8cb4ebf28a3f73b4b182f21cb172704d6f3c"
+        }
+      ],
+      "mix": [
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 12.721257,
+          "accepted": true,
+          "cpu_ms": [
+            0.007217,
+            0.004359,
+            0.168723,
+            7.228564,
+            14.555392,
+            20.902902,
+            10.981382,
+            12.721257
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "76ffdcc59dc40abb742ff91aaf3dbbeb8d380ddb94fe1c01d0977e27effc3405"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 12.802718,
+          "accepted": true,
+          "cpu_ms": [
+            0.006104,
+            0.003695,
+            0.108973,
+            7.426885,
+            13.51726,
+            20.659168,
+            10.447429,
+            12.802718
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "76ffdcc59dc40abb742ff91aaf3dbbeb8d380ddb94fe1c01d0977e27effc3405"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 16.368122,
+          "accepted": true,
+          "cpu_ms": [
+            0.006786,
+            0.003847,
+            0.121863,
+            16.754669,
+            16.368122,
+            22.253933,
+            11.069822,
+            12.711033
+          ],
+          "problem": "visitors",
+          "split": "final",
+          "source_sha256": "76ffdcc59dc40abb742ff91aaf3dbbeb8d380ddb94fe1c01d0977e27effc3405"
+        }
+      ]
+    },
+    "atlas": {
+      "start": [
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 48.99030955427472,
+          "accepted": false,
+          "cpu_ms": [
+            0.048717,
+            0.056025,
+            0.043587,
+            0.037543,
+            0.028736,
+            0.046378,
+            0.04156,
+            0.04406
+          ],
+          "problem": "atlas",
+          "split": "final",
+          "source_sha256": "1ae662fe977a9a58e6f6268a75c787f0c22bbdc36c1670adb28e234be2f7a84b"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 48.99030955427472,
+          "accepted": false,
+          "cpu_ms": [
+            0.100041,
+            0.09969,
+            0.084111,
+            0.076052,
+            0.057887,
+            0.086002,
+            0.080228,
+            0.105514
+          ],
+          "problem": "atlas",
+          "split": "final",
+          "source_sha256": "1ae662fe977a9a58e6f6268a75c787f0c22bbdc36c1670adb28e234be2f7a84b"
+        }
+      ],
+      "standard": [
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 97.79120582997469,
+          "accepted": true,
+          "cpu_ms": [
+            252.704402,
+            246.420055,
+            260.1114,
+            247.268145,
+            229.366582,
+            240.566106,
+            260.01417,
+            256.210788
+          ],
+          "problem": "atlas",
+          "split": "final",
+          "source_sha256": "2cb1f9a20298bafc7ef353ed8e3a34180a81d23bfaf96e43d35eab12b49c430c"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 97.79120582997469,
+          "accepted": true,
+          "cpu_ms": [
+            256.896347,
+            247.815543,
+            262.117563,
+            251.51347,
+            287.887992,
+            252.043149,
+            266.488255,
+            264.781301
+          ],
+          "problem": "atlas",
+          "split": "final",
+          "source_sha256": "2cb1f9a20298bafc7ef353ed8e3a34180a81d23bfaf96e43d35eab12b49c430c"
+        }
+      ],
+      "mix": [
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 97.85540939786156,
+          "accepted": true,
+          "cpu_ms": [
+            291.719751,
+            202.037647,
+            270.469851,
+            253.296494,
+            256.484366,
+            188.952608,
+            314.905257,
+            303.346843
+          ],
+          "problem": "atlas",
+          "split": "final",
+          "source_sha256": "ddad2b0829567e6536cfc2c1d35062a37166ed9382fb0271fb500792c94540a9"
+        },
+        {
+          "passed": 8,
+          "cases": 8,
+          "errors": [],
+          "score": 97.85540939786156,
+          "accepted": true,
+          "cpu_ms": [
+            244.372966,
+            162.251317,
+            263.695444,
+            248.421316,
+            231.408342,
+            166.720472,
+            260.858846,
+            255.574081
+          ],
+          "problem": "atlas",
+          "split": "final",
+          "source_sha256": "ddad2b0829567e6536cfc2c1d35062a37166ed9382fb0271fb500792c94540a9"
+        }
+      ]
+    }
+  }
+}

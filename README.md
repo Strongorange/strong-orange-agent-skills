@@ -47,6 +47,7 @@ npx skills remove -g -s agent-handoff
 - goal-refresh: 공식 문서와 모델 지침을 다시 확인해 Goal 작성 기준을 갱신
 - hitl-eval-dashboard
 - llm-eval-design: LLM 기능 · 에이전트의 eval 을 만들 때 빠지기 쉬운 일곱 가지와 확인 스크립트
+- [moonshot](skills/moonshot/SKILL.md) · 정석과 문샷 풀이를 병렬로 시도하고 같은 검사로 비교합니다. [세 문제로 비교한 실험](benchmarks/moonshot/README.md)
 - project-research-setup: marketing-skills와 k-skill을 참고해 프로젝트 조사 스킬을 구성
 - reflect: 긴 작업 뒤 대화에서 지적 · 정정을 뽑아 메모리 · 규칙 · 스킬 수정안을 내고, 승인받은 것만 고침(pstack reflect 를 옮겨 씀)
 - refactor-review-checklist
