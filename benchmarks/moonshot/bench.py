@@ -9,7 +9,7 @@ from sandbox import score
 
 
 ROOT = Path(__file__).resolve().parent
-BRIEFS = ROOT.parents[1] / "skills/moonshot/references/briefs.md"
+BRIEFS = ROOT / "briefs.md"
 SEEDS = {"selection": 410231, "final": 950617}
 ROLES = ("standard-1", "standard-2", "moonshot")
 

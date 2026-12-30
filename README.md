@@ -4,7 +4,7 @@ Personal skill package repository for `npx skills`.
 
 ## Install with an agent
 
-Paste this into Claude Code, Codex, Cursor, or OpenCode:
+Paste this into Claude Code, Codex, Cursor, OpenCode, or Antigravity CLI (agy):
 
 ```text
 Install my skills from https://github.com/Strongorange/strong-orange-agent-skills.
@@ -12,7 +12,7 @@ Install my skills from https://github.com/Strongorange/strong-orange-agent-skill
 1. Install every skill user-level (or pick some from the "Included skills" list with -s <skill>):
    npx skills add Strongorange/strong-orange-agent-skills -g -a claude-code codex cursor -s '*' -y
 2. Verify: each skill is a folder at ~/.agents/skills/<skill>, and ~/.claude/skills/<skill> is a symlink to ../../.agents/skills/<skill>.
-   Codex, Cursor, and OpenCode read ~/.agents/skills directly. Do not add links under ~/.codex/skills, ~/.cursor/skills, or ~/.config/opencode/skills (and do not pass -a opencode), or the skill is listed twice.
+   Codex, Cursor, OpenCode, and Antigravity CLI (agy 1.5.16 or later) read ~/.agents/skills directly. Do not add links under ~/.codex/skills, ~/.cursor/skills, or ~/.config/opencode/skills (and do not pass -a opencode), or the skill is listed twice. agy needs no link under ~/.gemini either.
 3. If a skill folder has config.example.yml, copy it to config.local.yml in the same folder and ask me for the values.
 4. If tone-fix was installed (needs python3):
    - Run `python3 ~/.agents/skills/tone-fix/install.py --check` and show me what it will change, then run it without --check.
@@ -28,7 +28,7 @@ Install my skills from https://github.com/Strongorange/strong-orange-agent-skill
 # List skills without installing
 npx skills add Strongorange/strong-orange-agent-skills --list
 
-# Install user-level to ~/.agents/skills (Claude Code gets a symlink; Codex and Cursor read it directly)
+# Install user-level to ~/.agents/skills (Claude Code gets a symlink; Codex, Cursor, OpenCode, and agy read it directly)
 npx skills add Strongorange/strong-orange-agent-skills -g -a claude-code codex cursor -s '*' -y
 npx skills add Strongorange/strong-orange-agent-skills -g -a claude-code codex cursor -s agent-handoff -s review-all -y
 
@@ -47,7 +47,7 @@ npx skills remove -g -s agent-handoff
 - goal-refresh: 공식 문서와 모델 지침을 다시 확인해 Goal 작성 기준을 갱신
 - hitl-eval-dashboard
 - llm-eval-design: LLM 기능 · 에이전트의 eval 을 만들 때 빠지기 쉬운 일곱 가지와 확인 스크립트
-- [moonshot](skills/moonshot/SKILL.md) · 정석과 문샷 풀이를 병렬로 시도하고 같은 검사로 비교합니다. [세 문제로 비교한 실험](benchmarks/moonshot/README.md)
+- [moonshot](skills/moonshot/SKILL.md) · 정석과 문샷 풀이를 병렬로 시도하고 가장 좋은 결과 하나를 보여 줍니다. [세 문제로 비교한 실험](benchmarks/moonshot/README.md)
 - project-research-setup: marketing-skills와 k-skill을 참고해 프로젝트 조사 스킬을 구성
 - reflect: 긴 작업 뒤 대화에서 지적 · 정정을 뽑아 메모리 · 규칙 · 스킬 수정안을 내고, 승인받은 것만 고침(pstack reflect 를 옮겨 씀)
 - refactor-review-checklist
