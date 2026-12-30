@@ -46,7 +46,8 @@
 
 줄이는 법:
 - VM 이 제공하는 회수 옵션을 확인하되, 동작 조건(유휴 상태에서만 등)을 문서에서 읽고 실제로 줄어드는지 잼.
-- 안 되면 VM 안에서 주기적으로 캐시를 비움(Linux 는 `sync; echo 1 > /proc/sys/vm/drop_caches`, 시스템 timer). root 가 필요하면 명령을 사용자에게 줌.
+- 안 되면 VM 안에서 주기적으로 캐시를 비움(Linux 는 `sync; echo 1 > /proc/sys/vm/drop_caches; echo 1 > /proc/sys/vm/compact_memory`, 시스템 timer). root 가 필요하면 명령을 사용자에게 줌.
+- 캐시만 비우면 빈 메모리가 잘게 흩어져 호스트로 안 돌아올 수 있음. VM 안의 `free` 만 보지 말고 호스트 여유 메모리로 효과를 확인하고, 흩어진 정도는 `/proc/buddyinfo` 로 볼 것.
 - VM 메모리 상한은 주 작업 환경이면 낮추지 말 것. 낮추기 전에 물음.
 
 ## 5. 데스크톱 앱 · 자동 시작
